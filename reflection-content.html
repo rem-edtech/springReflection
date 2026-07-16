@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en" id="htmlRoot">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semester Review / 今学期の振り返り</title>
+<style>
+  :root{
+    --navy:#1b2a4a; --accent:#2f6fed; --accent-dark:#1e4fbb;
+    --bg:#f6f7fb; --card:#ffffff; --border:#e1e5ee; --muted:#5a6478;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Helvetica Neue",Arial,"Meiryo",sans-serif;
+    background:var(--bg); color:#1c2333; line-height:1.65;
+  }
+  header{background:linear-gradient(135deg,var(--navy),#2a4270); color:#fff; padding:28px 20px 20px;}
+  header .wrap{max-width:820px; margin:0 auto;}
+  header h1{margin:0 0 8px; font-size:1.4rem;}
+  header p.sub{margin:0; opacity:.85; font-size:.9rem;}
+
+  .sticky-zone{position:sticky; top:0; z-index:10; background:var(--bg);}
+  .toggle-bar{padding:10px 0 4px;}
+  .toggle-inner{max-width:820px; margin:0 auto; display:flex; justify-content:flex-end; padding:0 20px;}
+  #langToggle{
+    background:#fff; border:2px solid var(--accent); color:var(--accent-dark); border-radius:20px;
+    padding:7px 16px; font-size:.85rem; font-weight:700; cursor:pointer;
+  }
+  #langToggle:hover{background:var(--accent); color:#fff;}
+
+  .nav-bar{padding:6px 0 12px; border-bottom:1px solid var(--border); background:var(--bg);}
+  .nav-inner{
+    max-width:820px; margin:0 auto; padding:0 20px; display:flex; gap:8px; overflow-x:auto;
+    scrollbar-width:thin;
+  }
+  .nav-pill{
+    flex:0 0 auto; display:flex; align-items:center; gap:6px; background:#fff; border:1px solid var(--border);
+    border-radius:20px; padding:6px 12px; font-size:.78rem; cursor:pointer; white-space:nowrap; color:#374056;
+  }
+  .nav-pill .n{
+    width:18px; height:18px; border-radius:50%; background:var(--muted); color:#fff; font-size:.68rem;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .nav-pill.active{border-color:var(--accent); background:#eef2fe; color:var(--accent-dark); font-weight:700;}
+  .nav-pill.active .n{background:var(--accent);}
+  .nav-pill.done .n{background:var(--good,#1a8a4a);}
+
+  main{max-width:820px; margin:0 auto; padding:18px 20px 90px;}
+  .intro{
+    background:#eef2fe; border:1px solid #c9d7fb; border-radius:12px; padding:14px 18px; margin-bottom:18px;
+    font-size:.9rem;
+  }
+  .counter{
+    text-align:center; color:var(--muted); font-size:.82rem; margin-bottom:10px; letter-spacing:.03em;
+  }
+  .card{
+    background:var(--card); border:1px solid var(--border); border-radius:12px;
+    padding:24px 26px; margin-bottom:18px; box-shadow:0 1px 3px rgba(20,30,60,.04);
+  }
+  .card h2{margin:0 0 10px; font-size:1.25rem; color:var(--navy); display:flex; align-items:center; gap:10px;}
+  .num{
+    display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px;
+    background:var(--navy); color:#fff; border-radius:50%; font-size:.85rem; flex-shrink:0;
+  }
+  .info{margin:6px 0 18px; font-size:1rem;}
+  .qblock{
+    border-left:3px solid var(--accent); padding:4px 0 4px 14px; margin-bottom:16px;
+  }
+  .qblock.opinion{border-left-color:#e08a2f;}
+  .qlabel{
+    font-size:.7rem; text-transform:uppercase; letter-spacing:.05em; color:var(--accent-dark);
+    font-weight:700; margin:0 0 4px;
+  }
+  .qblock.opinion .qlabel{color:#b5651d;}
+  .qtext{margin:0; font-size:1rem;}
+
+  .controls{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:6px;}
+  .navbtn{
+    background:var(--accent); color:#fff; border:none; border-radius:8px; padding:11px 20px;
+    font-size:.92rem; font-weight:600; cursor:pointer; min-width:110px;
+  }
+  .navbtn:hover{background:var(--accent-dark);}
+  .navbtn:disabled{background:#c3cce3; cursor:not-allowed;}
+  .navbtn.prev{background:#fff; color:var(--navy); border:2px solid var(--border);}
+  .navbtn.prev:hover{border-color:var(--accent); color:var(--accent-dark);}
+
+  .closing{
+    display:none; background:#fff8e6; border:1px solid #f0dfa8; border-radius:12px; padding:18px 20px; margin-top:6px;
+  }
+  .closing.show{display:block;}
+
+  /* language visibility — default English */
+  body.lang-jp .lang-en{display:none;}
+  body.lang-en .lang-jp{display:none;}
+</style>
+</head>
+<body class="lang-en">
+
+<header>
+  <div class="wrap">
+    <h1 class="lang-en">Semester Review: Your Digital Skills Journey</h1>
+    <h1 class="lang-jp">今学期の振り返り：デジタルスキルの歩み</h1>
+    <p class="sub lang-en">A quick warm-up before you fill out the Integration &amp; Reflection form. Go through each topic, discuss the questions, then click Next.</p>
+    <p class="sub lang-jp">「統合と振り返り」フォームに記入する前の、簡単なウォームアップです。各トピックを進み、質問について話し合ってから「次へ」をクリックしてください。</p>
+  </div>
+</header>
+
+<div class="sticky-zone">
+  <div class="toggle-bar">
+    <div class="toggle-inner">
+      <button id="langToggle" type="button">日本語で見る</button>
+    </div>
+  </div>
+  <div class="nav-bar">
+    <div class="nav-inner" id="navInner"></div>
+  </div>
+</div>
+
+<main>
+
+  <div class="intro">
+    <p class="lang-en" style="margin:0;">This covers everything we have done this semester . You don't need to write anything here — just read, think, and discuss.</p>
+    <p class="lang-jp" style="margin:0;">今学期のすべての内容を扱います。ここに何かを書き込む必要はありません — 読んで、考えて、話し合ってください。</p>
+  </div>
+
+  <p class="counter" id="counter"></p>
+
+  <div class="card" id="topicCard"></div>
+
+  <div class="controls">
+    <button class="navbtn prev" id="prevBtn" type="button">
+      <span class="lang-en">← Previous</span><span class="lang-jp">← 前へ</span>
+    </button>
+    <button class="navbtn" id="nextBtn" type="button">
+      <span class="lang-en">Next →</span><span class="lang-jp">次へ →</span>
+    </button>
+  </div>
+
+  <div class="closing" id="closing">
+    <p class="lang-en" style="margin:0;"><strong>Next step:</strong> Open the Integration &amp; Reflection Google Form in CANVAS, choose 4 topics, and write your reflection.</p>
+    <p class="lang-jp" style="margin:0;"><strong>次のステップ：</strong>Canvasで共有される「統合と振り返り」のGoogleフォームを開き、4つのトピックを選んで振り返りを書いてください。</p>
+  </div>
+
+</main>
+
+<script>
+const topics = [
+  {
+    titleEn: "Chrome Profiles", titleJp: "Chromeのプロフィール管理",
+    infoEn: "You learned to set up and switch between separate Chrome profiles — one for personal browsing, one for university work. Keeping these separate helps you stay organized and keeps saved passwords, bookmarks, and history from mixing between contexts.",
+    infoJp: "個人用と大学用でChromeのプロフィールを分けて設定し、切り替える方法を学びました。プロフィールを分けることで整理がしやすくなり、保存されたパスワードやブックマーク、閲覧履歴が混ざるのを防げます。",
+    specEn: "Are you currently using separate browser profiles (or a similar way of separating accounts) in daily life? What made you start, or why haven't you?",
+    specJp: "現在、日常生活の中でブラウザのプロフィールを分けて使っています（または似たような方法でアカウントを分けています）か？始めたきっかけは何ですか？あるいは、なぜまだ始めていませんか？",
+    opinEn: "What do you think: is separating profiles something more people should do, or is it overkill for most casual users?",
+    opinJp: "プロフィールを分けることはもっと多くの人がすべきことだと思いますか、それとも一般的なユーザーには大げさすぎると思いますか？"
+  },
+  {
+    titleEn: "OneDrive & Cloud Storage", titleJp: "OneDriveとクラウドストレージ",
+    infoEn: "You practiced saving, organizing, and sharing files using OneDrive — including how to control who can view or edit a shared file.",
+    infoJp: "OneDriveを使ってファイルを保存・整理・共有する方法を練習しました。共有ファイルを誰が閲覧・編集できるかをコントロールする方法も含まれます。",
+    specEn: "Are you using cloud storage features — like shared folders, version history, or link permissions — for anything beyond this class? Which ones?",
+    specJp: "共有フォルダ、バージョン履歴、リンクの権限設定など、クラウドストレージの機能をこの授業以外でも使っていますか？どの機能を使っていますか？",
+    opinEn: "What do you think is the biggest advantage — and the biggest risk — of relying on cloud storage instead of local files?",
+    opinJp: "ローカルファイルではなくクラウドストレージに頼ることの最大の利点と最大のリスクは何だと思いますか？"
+  },
+  {
+    titleEn: "Folder & File Naming", titleJp: "フォルダ・ファイルの命名規則",
+    infoEn: "You learned best practices for naming and organizing documents and folders consistently, so files are easy to find later — for yourself and for instructors.",
+    infoJp: "文書やフォルダを一貫した方法で命名・整理するベストプラクティスを学びました。これにより、自分自身も教員も後でファイルを見つけやすくなります。",
+    specEn: "Are you paying more attention to how you name and organize your folders and files now, even outside this class? What's changed, if anything?",
+    specJp: "この授業以外でも、フォルダやファイルの名前の付け方や整理の仕方に前より注意を払うようになりましたか？何か変わったことはありますか？",
+    opinEn: "What do you think: does careful file naming still matter in an age of powerful search tools, or is it becoming less important?",
+    opinJp: "強力な検索ツールがある現代でも、丁寧なファイル命名は重要だと思いますか、それとも重要性は薄れてきていると思いますか？"
+  },
+  {
+    titleEn: "Formatting in Word", titleJp: "Wordでの書式設定",
+    infoEn: "You practiced creating, formatting, saving, and editing Word documents for academic work — headings, spacing, page setup, and saving in the right format.",
+    infoJp: "学業用のWord文書の作成・書式設定・保存・編集を練習しました。見出し、行間、ページ設定、正しい形式での保存などです。",
+    specEn: "Which specific Word formatting tools — headings, styles, page setup, spacing — have you actually used since this class, and for what?",
+    specJp: "見出し、スタイル、ページ設定、行間など、この授業で学んだWordの書式設定ツールのうち、実際に使ったものは何ですか？また、それは何のために使いましたか？",
+    opinEn: "What do you think makes a document look \"professional\" versus \"sloppy\"?",
+    opinJp: "文書が「プロフェッショナル」に見えるか「雑」に見えるかを分けるものは何だと思いますか？"
+  },
+  {
+    titleEn: "Canvas Rich Content Editor / LMS", titleJp: "Canvasリッチコンテンツエディタ・LMS",
+    infoEn: "You learned to navigate the LMS, use the rich content editor, and manage and submit assignments correctly.",
+    infoJp: "LMSの操作方法、リッチコンテンツエディタの使い方、課題の正しい管理・提出方法を学びました。",
+    specEn: "Which formatting tools in Canvas's rich content editor (headings, lists, links, images, etc.) have you used, and in what kind of post or assignment?",
+    specJp: "Canvasのリッチコンテンツエディタの書式設定ツール（見出し、リスト、リンク、画像など）のうち、どれを使いましたか？また、どのような投稿や課題で使いましたか？",
+    opinEn: "What do you think makes an online post or assignment easy to read versus hard to read?",
+    opinJp: "オンラインの投稿や課題が読みやすいか読みにくいかを決めるものは何だと思いますか？"
+  },
+  {
+    titleEn: "Google Search Skills", titleJp: "Google検索の活用",
+    infoEn: "You practiced searching for and finding reliable information online more effectively, using better search terms and filters.",
+    infoJp: "より良い検索キーワードやフィルターを使って、オンラインで信頼できる情報をより効果的に検索・発見する方法を練習しました。",
+    specEn: "Which specific search skills from class — like search operators, filters, or source-checking habits — have you actually used since then?",
+    specJp: "検索演算子、フィルター、情報源の確認習慣など、授業で学んだ具体的な検索スキルのうち、実際に使ったものは何ですか？",
+    opinEn: "What do you think separates a \"good\" searcher from an average one?",
+    opinJp: "「検索が上手な人」と「普通の人」を分けるものは何だと思いますか？"
+  },
+  {
+    titleEn: "Fact-Checking & Misinformation", titleJp: "ファクトチェックと誤情報",
+    infoEn: "You learned how to evaluate sources and recognize bias, manipulation, or misinformation online.",
+    infoJp: "オンライン上の情報源を評価し、偏りや操作、誤情報を見抜く方法を学びました。",
+    specEn: "When you come across a claim or article online now, what specific steps do you take to check whether it's true?",
+    specJp: "オンラインで主張や記事を見かけたとき、それが本当かどうかを確認するために、具体的にどのような手順を踏んでいますか？",
+    opinEn: "What do you think is the hardest part about fact-checking in today's information environment?",
+    opinJp: "今日の情報環境において、ファクトチェックで最も難しい部分は何だと思いますか？"
+  },
+  {
+    titleEn: "Writing Academic Email", titleJp: "学術的なメールの書き方",
+    infoEn: "You practiced email etiquette and appropriate tone for academic communication with instructors and staff.",
+    infoJp: "教員や大学スタッフとの学術的なコミュニケーションにおけるメールマナーと適切なトーンを練習しました。",
+    specEn: "How do you now start and title an academic email — what greeting and subject line do you actually use?",
+    specJp: "今、学術的なメールをどのように書き始め、件名をどうつけていますか？実際に使っている挨拶や件名を教えてください。",
+    opinEn: "What do you think is the biggest email mistake students make when writing to instructors?",
+    opinJp: "学生が教員にメールを書くときに犯しがちな最大の間違いは何だと思いますか？"
+  },
+  {
+    titleEn: "Netiquette & Discussion Boards", titleJp: "ネットエチケットとディスカッションボード",
+    infoEn: "You learned appropriate online participation and etiquette for discussion boards and digital participation.",
+    infoJp: "ディスカッションボードやデジタル上での適切な参加方法とマナーを学びました。",
+    specEn: "What's one specific netiquette rule you learned that you now actually follow?",
+    specJp: "学んだネットエチケットのルールの中で、今実際に守っている具体的なものを1つ挙げてください。",
+    opinEn: "What do you think: are netiquette rules still relevant, or do they need to change as platforms evolve?",
+    opinJp: "ネットエチケットのルールは今でも重要だと思いますか、それともプラットフォームの進化に合わせて変わる必要があると思いますか？"
+  },
+  {
+    titleEn: "Online Collaboration (Google Slides)", titleJp: "オンライン共同作業（Googleスライド）",
+    infoEn: "You worked together with classmates on a shared Google Slides task, practicing real-time collaboration online.",
+    infoJp: "Googleスライドの課題でクラスメートと共同作業を行い、オンラインでのリアルタイムな共同作業を練習しました。",
+    specEn: "How do you see yourself using online collaboration tools like Google Slides in the future — for school, work, or something else?",
+    specJp: "今後、Googleスライドのようなオンライン共同作業ツールを、学業や仕事、あるいは他の場面でどのように使っていきたいと思いますか？",
+    opinEn: "What do you think are the biggest pros and cons of working on a shared document with several people at once, versus working alone?",
+    opinJp: "一人で作業するのと比べて、複数人で共有文書を同時に編集することの最大の利点と欠点は何だと思いますか？"
+  },
+  {
+    titleEn: "Digital Ethics", titleJp: "デジタル倫理",
+    infoEn: "You considered ethical behavior and academic responsibility in digital study — plagiarism, proper citation, and respecting others' work and data.",
+    infoJp: "デジタル学習における倫理的な行動と学術的責任について考えました — 剽窃、適切な引用、他者の作品やデータの尊重などです。",
+    specEn: "What's one specific thing you learned about digital ethics or proper sourcing/citation that you now actually apply?",
+    specJp: "デジタル倫理や適切な出典・引用について学んだことの中で、今実際に実践している具体的なことを1つ挙げてください。",
+    opinEn: "What do you think is the trickiest digital ethics gray area for students today?",
+    opinJp: "今日の学生にとって、最も判断が難しいデジタル倫理のグレーゾーンは何だと思いますか？"
+  }
+];
+
+let current = 0;
+
+const navInner = document.getElementById('navInner');
+topics.forEach((t, i) => {
+  const pill = document.createElement('button');
+  pill.className = 'nav-pill';
+  pill.type = 'button';
+  pill.innerHTML = `<span class="n">${i+1}</span><span class="lang-en">${t.titleEn}</span><span class="lang-jp">${t.titleJp}</span>`;
+  pill.addEventListener('click', () => { current = i; render(); });
+  navInner.appendChild(pill);
+});
+
+function render(){
+  const t = topics[current];
+  const card = document.getElementById('topicCard');
+  card.innerHTML = `
+    <h2><span class="num">${current+1}</span><span class="lang-en">${t.titleEn}</span><span class="lang-jp">${t.titleJp}</span></h2>
+    <p class="info lang-en">${t.infoEn}</p>
+    <p class="info lang-jp">${t.infoJp}</p>
+
+    <div class="qblock">
+      <p class="qlabel lang-en">Are you using this?</p>
+      <p class="qlabel lang-jp">実際に使っていますか？</p>
+      <p class="qtext lang-en">${t.specEn}</p>
+      <p class="qtext lang-jp">${t.specJp}</p>
+    </div>
+
+    <div class="qblock opinion">
+      <p class="qlabel lang-en">What do you think?</p>
+      <p class="qlabel lang-jp">あなたはどう思いますか？</p>
+      <p class="qtext lang-en">${t.opinEn}</p>
+      <p class="qtext lang-jp">${t.opinJp}</p>
+    </div>
+  `;
+
+  document.querySelectorAll('.nav-pill').forEach((p, i) => {
+    p.classList.toggle('active', i === current);
+    p.classList.toggle('done', i < current);
+  });
+
+  document.getElementById('counter').innerHTML =
+    `<span class="lang-en">Topic ${current+1} of ${topics.length}</span><span class="lang-jp">トピック ${current+1} / ${topics.length}</span>`;
+
+  document.getElementById('prevBtn').disabled = (current === 0);
+
+  const nextBtn = document.getElementById('nextBtn');
+  const closing = document.getElementById('closing');
+  if (current === topics.length - 1) {
+    nextBtn.style.display = 'none';
+    closing.classList.add('show');
+  } else {
+    nextBtn.style.display = 'inline-flex';
+    closing.classList.remove('show');
+  }
+
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+document.getElementById('prevBtn').addEventListener('click', () => {
+  if (current > 0) { current--; render(); }
+});
+document.getElementById('nextBtn').addEventListener('click', () => {
+  if (current < topics.length - 1) { current++; render(); }
+});
+
+const toggleBtn = document.getElementById('langToggle');
+const htmlRoot = document.getElementById('htmlRoot');
+toggleBtn.addEventListener('click', () => {
+  const isEn = document.body.classList.contains('lang-en');
+  document.body.classList.toggle('lang-en', !isEn);
+  document.body.classList.toggle('lang-jp', isEn);
+  htmlRoot.lang = isEn ? 'ja' : 'en';
+  toggleBtn.textContent = isEn ? 'View in English' : '日本語で見る';
+});
+
+render();
+</script>
+
+</body>
+</html>
